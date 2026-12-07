@@ -105,11 +105,3 @@ export const events: WeddingEvent[] = [
     accent: "rose",
   },
 ];
-
-export const includes = [
-  "Our story, scene by scene",
-  "The complete celebration schedule",
-  "Venue addresses & guest guide",
-  "The wedding gallery",
-  "RSVP & personal guest book",
-] as const;

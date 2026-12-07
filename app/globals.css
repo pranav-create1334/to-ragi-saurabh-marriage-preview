@@ -1,4 +1,10 @@
 :root {
+  --cinema-black: #0d0a0f;
+  --cinema-cream: #fff1d6;
+  --cinema-crimson: #9b111e;
+  --cinema-gold: #ffc83d;
+  --cinema-pink: #e6397c;
+  --font-marquee: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
   --ivory: #faf7f0;
   --ivory-warm: #f8f3e8;
   --ivory-deep: #f1e9da;
@@ -21,8 +27,8 @@
   --gold-line: rgba(212, 175, 55, 0.4);
   --gold-line-soft: rgba(212, 175, 55, 0.2);
   --font-display: var(--font-playfair), "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-script: var(--font-great-vibes), "Great Vibes", "Brush Script MT", cursive;
-  --font-body: var(--font-montserrat), "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-script: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-poppins), "Poppins", "Helvetica Neue", Arial, sans-serif;
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-theatre: cubic-bezier(0.76, 0, 0.24, 1);
   --shadow-soft: 0 24px 70px rgba(74, 6, 24, 0.12);
@@ -46,8 +52,8 @@ body {
   min-height: 100%;
   overflow-x: hidden;
   overscroll-behavior-y: none;
-  background: var(--ivory);
-  color: var(--ink);
+  background: var(--cinema-black);
+  color: var(--cinema-cream);
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
@@ -127,11 +133,11 @@ img {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--ivory-warm);
+  background: var(--cinema-black);
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid var(--ivory-warm);
+  border: 2px solid var(--cinema-black);
   border-radius: 999px;
   background: linear-gradient(var(--maroon), var(--maroon-deep));
 }
@@ -145,8 +151,8 @@ img {
   inset: 0;
   z-index: 9990;
   pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.6'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }

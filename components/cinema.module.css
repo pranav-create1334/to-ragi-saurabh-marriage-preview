@@ -1,0 +1,536 @@
+/* Aaiyeji Talkies cinema style: black, cream, crimson, gold, pink. */
+
+/* ---------- shared bits ---------- */
+
+.bulbs {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bulbs span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 200, 61, 0.28);
+}
+
+.bulbs span:nth-child(odd) {
+  background: var(--cinema-gold);
+  box-shadow: 0 0 8px rgba(255, 200, 61, 0.9);
+  animation: bulb 1.6s ease-in-out infinite;
+}
+
+.bulbs span:nth-child(3n) {
+  animation-delay: 0.5s;
+}
+
+@keyframes bulb {
+  50% {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+
+.kicker {
+  color: var(--cinema-gold);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.marquee {
+  font-family: var(--font-marquee);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--cinema-cream);
+  text-transform: uppercase;
+}
+
+.italic {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.pinkBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 24px;
+  color: var(--cinema-cream);
+  font-family: var(--font-marquee);
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+  background: radial-gradient(circle at 50% 50%, var(--cinema-pink), var(--cinema-crimson) 75%);
+  border: 2px solid var(--cinema-gold);
+  border-radius: 999px;
+  box-shadow: 0 0 24px rgba(230, 57, 124, 0.45), 0 0 18px rgba(255, 200, 61, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pinkBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 34px rgba(230, 57, 124, 0.6), 0 0 24px rgba(255, 200, 61, 0.35);
+}
+
+/* ---------- opener: red curtains ---------- */
+
+.curtains {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgba(0, 0, 0, 0.55) 50%, transparent 50.4%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.75), transparent 60%),
+    repeating-linear-gradient(90deg, #4a050c 0, #8e0f1d 24px, #b5142a 34px, #7a0c18 48px, #4a050c 56px);
+}
+
+.curtains::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 54px;
+  background: repeating-linear-gradient(90deg, #8e0f1d 0, #c11b30 24px, #8e0f1d 48px);
+  border-bottom: 2px solid var(--cinema-gold);
+  border-radius: 0 0 50% 50% / 0 0 18px 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.openerCard {
+  position: relative;
+  width: min(100%, 360px);
+  padding: 28px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(24, 10, 16, 0.94), rgba(13, 10, 15, 0.96));
+  border: 2px solid var(--cinema-gold);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 200, 61, 0.12);
+}
+
+.openerCard .bulbs {
+  justify-content: center;
+}
+
+.openerTitle {
+  margin: 14px 0 10px;
+  font-size: clamp(2.6rem, 11vw, 3.1rem);
+}
+
+.openerTag {
+  color: var(--cinema-pink);
+  font-size: 1.1rem;
+}
+
+.openerMeta {
+  margin: 8px 0 24px;
+  color: rgba(255, 241, 214, 0.72);
+  font-size: 0.8rem;
+}
+
+.openerCard .pinkBtn {
+  margin-bottom: 20px;
+}
+
+.openerCard[data-opening="true"] {
+  transform: scale(0.96);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* ---------- invitation shell: mobile column in a dark theatre ---------- */
+
+.theatre {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 40% 50% at 15% 30%, rgba(155, 17, 30, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 85% 60%, rgba(155, 17, 30, 0.22), transparent 70%),
+    var(--cinema-black);
+}
+
+.column {
+  position: relative;
+  width: min(100%, 480px);
+  margin-inline: auto;
+  background: var(--cinema-black);
+  border-inline: 1px solid rgba(255, 200, 61, 0.12);
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.7);
+}
+
+.section {
+  padding: 72px 20px;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin: 14px 0 16px;
+  font-size: clamp(2.4rem, 10vw, 2.9rem);
+}
+
+.lede {
+  max-width: 340px;
+  margin: 0 auto 36px;
+  color: rgba(255, 241, 214, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* ---------- hero: now showing ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: 40px 20px 28px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.heroBg {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 10, 15, 0.45), rgba(13, 10, 15, 0.5) 45%, var(--cinema-black));
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pill {
+  padding: 9px 16px;
+  font-size: 0.66rem;
+  background: rgba(13, 10, 15, 0.55);
+  border: 1px solid rgba(255, 200, 61, 0.55);
+  border-radius: 999px;
+}
+
+.marqueeBoard {
+  width: 100%;
+  padding: 14px;
+  background: rgba(13, 10, 15, 0.88);
+  border: 2px solid var(--cinema-gold);
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(255, 200, 61, 0.28);
+}
+
+.marqueeInner {
+  margin: 12px 0;
+  padding: 26px 14px;
+  background: linear-gradient(180deg, rgba(155, 17, 30, 0.3), transparent 60%);
+  border: 1px solid rgba(255, 200, 61, 0.3);
+  border-radius: 10px;
+}
+
+.heroTag {
+  color: var(--cinema-pink);
+  font-size: 1rem;
+}
+
+.heroNames {
+  margin: 12px 0 18px;
+  font-size: clamp(2.4rem, 12vw, 4.2rem);
+  text-shadow: 0 0 22px rgba(255, 200, 61, 0.35);
+}
+
+.rule {
+  width: 90px;
+  height: 1px;
+  margin: 0 auto 16px;
+  background: linear-gradient(90deg, transparent, var(--cinema-gold), transparent);
+}
+
+.heroDate {
+  color: var(--cinema-gold);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.heroQuote {
+  margin-top: 10px;
+  font-size: 1.05rem;
+}
+
+.scrollCue {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: rgba(255, 241, 214, 0.75);
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+}
+
+.scrollCue::after {
+  content: "";
+  width: 1px;
+  height: 24px;
+  background: var(--cinema-gold);
+  animation: cue 1.8s ease-in-out infinite;
+}
+
+@keyframes cue {
+  50% {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+}
+
+/* ---------- showtimes: ticket cards ---------- */
+
+.tickets {
+  display: grid;
+  gap: 28px;
+}
+
+.ticket {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  background: linear-gradient(180deg, #170912, #0d0a0f);
+  border: 1.5px solid rgba(255, 200, 61, 0.65);
+  border-radius: 16px;
+}
+
+.ticketBg {
+  object-fit: cover;
+  opacity: 0.18;
+}
+
+.ticketBody,
+.ticketActions {
+  position: relative;
+  padding: 20px;
+}
+
+.ticketTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  padding: 3px 9px;
+  color: var(--cinema-black);
+  font-family: var(--font-marquee);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  background: var(--cinema-gold);
+  border-radius: 3px;
+}
+
+.ticketNo {
+  color: var(--cinema-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.ticketName {
+  font-size: 2rem;
+}
+
+.ticketSub {
+  margin: 4px 0 14px;
+  color: var(--cinema-pink);
+}
+
+.ticketFacts {
+  display: grid;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+
+.ticketFacts b {
+  color: var(--cinema-gold);
+  font-weight: 600;
+}
+
+.ticketDesc {
+  margin-top: 12px;
+  color: rgba(255, 241, 214, 0.78);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.ticketActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border-top: 2px dashed rgba(255, 200, 61, 0.45);
+}
+
+.ticketActions::before,
+.ticketActions::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  background: var(--cinema-black);
+  border: 1.5px solid rgba(255, 200, 61, 0.65);
+  border-radius: 50%;
+}
+
+.ticketActions::before {
+  left: -11px;
+}
+
+.ticketActions::after {
+  right: -11px;
+}
+
+.ghostBtn,
+.solidBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 8px;
+}
+
+.ghostBtn {
+  color: var(--cinema-gold);
+  border: 1px solid var(--cinema-gold);
+}
+
+.solidBtn {
+  color: var(--cinema-cream);
+  background: linear-gradient(90deg, var(--cinema-crimson), var(--cinema-pink));
+}
+
+/* ---------- paywall ---------- */
+
+.paywall {
+  position: relative;
+  scroll-margin-top: 0;
+}
+
+.locked {
+  filter: blur(9px);
+  opacity: 0.7;
+  user-select: none;
+  pointer-events: none;
+}
+
+.reel {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  overflow: hidden;
+  border-block: 3px solid rgba(255, 200, 61, 0.45);
+}
+
+.reel img {
+  flex: 0 0 62%;
+  height: 200px;
+  object-fit: cover;
+  border: 6px solid #1c1218;
+  border-radius: 6px;
+}
+
+.arch {
+  width: 220px;
+  height: 260px;
+  margin: 0 auto 14px;
+  object-fit: cover;
+  border: 2px solid var(--cinema-gold);
+  border-radius: 110px 110px 0 0;
+}
+
+.fakeField {
+  height: 46px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 200, 61, 0.4);
+  border-radius: 8px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  padding: 0 20px;
+  background: linear-gradient(180deg, var(--cinema-black), rgba(13, 10, 15, 0.35) 18%);
+}
+
+.payCard {
+  position: sticky;
+  top: max(40px, calc(50svh - 180px));
+  margin-top: 60px;
+  padding: 18px;
+  text-align: center;
+  background: rgba(13, 10, 15, 0.94);
+  border: 2px solid var(--cinema-gold);
+  border-radius: 14px;
+  box-shadow: 0 0 40px rgba(255, 200, 61, 0.22), 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.payInner {
+  margin: 12px 0;
+  padding: 24px 16px;
+  border: 1px solid rgba(255, 200, 61, 0.3);
+  border-radius: 10px;
+}
+
+.payTitle {
+  margin: 12px 0 10px;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.payTitle span {
+  color: var(--cinema-gold);
+}
+
+.payCopy {
+  margin-bottom: 22px;
+  color: rgba(255, 241, 214, 0.75);
+  font-size: 1rem;
+}
+
+.payInner .pinkBtn {
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.handle {
+  margin-top: 12px;
+  color: rgba(255, 241, 214, 0.6);
+  font-size: 0.78rem;
+}
+
+.credits {
+  padding: 28px 20px 36px;
+  color: rgba(255, 241, 214, 0.5);
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulbs span,
+  .scrollCue::after {
+    animation: none;
+  }
+}

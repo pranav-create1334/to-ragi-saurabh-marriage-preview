@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Great_Vibes, Montserrat, Playfair_Display } from "next/font/google";
+import { Bebas_Neue, Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 import { CurtainProvider } from "@/components/CurtainProvider";
 
@@ -11,17 +11,17 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
+const bebas = Bebas_Neue({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-great-vibes",
+  variable: "--font-bebas",
   display: "swap",
 });
 
-const montserrat = Montserrat({
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  variable: "--font-montserrat",
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -61,8 +61,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7A0F2E",
-  colorScheme: "light",
+  themeColor: "#0D0A0F",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -75,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${greatVibes.variable} ${montserrat.variable}`}
+      className={`${playfair.variable} ${bebas.variable} ${poppins.variable}`}
     >
       <body>
         <CurtainProvider>{children}</CurtainProvider>

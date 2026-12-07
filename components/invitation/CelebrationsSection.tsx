@@ -1,161 +1,67 @@
-"use client";
-
 import Image from "next/image";
-import { motion, type Variants } from "motion/react";
 import { events } from "@/lib/wedding";
+import { downloadWeddingCalendar } from "@/lib/calendar";
+import { CalendarIcon, PinIcon } from "@/components/ui/Icons";
 import { cx } from "@/lib/utils";
-import styles from "./CelebrationsSection.module.css";
+import styles from "@/components/cinema.module.css";
 
-const headerVariants: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.95, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+const mapsUrl = (query: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 export function CelebrationsSection() {
   return (
-    <section
-      id="celebrations"
-      className={styles.section}
-      aria-labelledby="celebrations-title"
-    >
-      <div className={styles.texture} aria-hidden="true" />
-      <div className={styles.spotlight} aria-hidden="true" />
+    <section id="celebrations" className={styles.section} aria-labelledby="celebrations-title">
+      <p className={styles.kicker}>BOX OFFICE ITINERARY</p>
+      <h2 id="celebrations-title" className={cx(styles.marquee, styles.sectionTitle)}>
+        Showtimes &amp; Passes
+      </h2>
+      <p className={cx(styles.italic, styles.lede)}>
+        Keep your passes handy — every show starts on filmy time.
+      </p>
 
-      <div className={styles.inner}>
-        <motion.header
-          className={styles.header}
-          variants={headerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
-        >
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowRule} />
-            THE CELEBRATION
-            <span className={styles.eyebrowRule} />
-          </p>
-          <h2 id="celebrations-title" className={styles.heading}>
-            Four nights.
-            <span className={styles.script}>One grand story.</span>
-          </h2>
-          <p className={styles.lede}>
-            Every great film has its unforgettable scenes. These are ours — and you
-            are invited to every one. Come for the vows, stay for the dancing.
-          </p>
-          <div className={styles.meta}>
-            <span>15 — 17 JANUARY 2027</span>
-            <i aria-hidden="true">✦</i>
-            <span>RAJKOT · GUJARAT</span>
-          </div>
-          <span className={styles.headerRule} aria-hidden="true" />
-        </motion.header>
+      <div className={styles.tickets}>
+        {events.map((event, index) => (
+          <article key={event.id} className={styles.ticket}>
+            <Image src={event.image} alt="" fill sizes="440px" className={styles.ticketBg} />
 
-        <div className={styles.grid}>
-          {events.map((event, index) => (
-            <motion.article
-              key={event.id}
-              className={cx(
-                styles.card,
-                styles[event.accent],
-                index % 2 === 1 && styles.offset,
-              )}
-              initial={{ opacity: 0, y: 46 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.16 }}
-              transition={{
-                duration: 0.85,
-                delay: (index % 2) * 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              whileHover={{ y: -6 }}
-            >
-              <div className={styles.imageFrame}>
-                <div className={styles.filmEdge} aria-hidden="true" />
-                <div className={styles.imageInner}>
-                  <Image
-                    src={event.image}
-                    alt={event.alt}
-                    fill
-                    sizes="(max-width: 860px) 90vw, (max-width: 1200px) 44vw, 540px"
-                    className={styles.image}
-                  />
-                  <div className={styles.imageShade} aria-hidden="true" />
-                </div>
-                <div className={styles.actTab}>
-                  <span>{event.act}</span>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                </div>
+            <div className={styles.ticketBody}>
+              <div className={styles.ticketTop}>
+                <span className={styles.badge}>
+                  ADMIT TWO · {event.act.toUpperCase()}
+                </span>
+                <span className={styles.ticketNo}>TKT-{1501 + index}</span>
               </div>
 
-              <div className={styles.cardBody}>
-                <div className={styles.cardHead}>
-                  <div>
-                    <p className={styles.cardKicker}>{event.subtitle}</p>
-                    <h3 className={styles.cardTitle}>{event.name}</h3>
-                  </div>
-                  <span className={styles.cardNumber} aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
+              <h3 className={cx(styles.marquee, styles.ticketName)}>{event.name}</h3>
+              <p className={cx(styles.italic, styles.ticketSub)}>{event.subtitle}</p>
 
-                <p className={styles.description}>{event.description}</p>
-
-                <div className={styles.details}>
-                  <div className={styles.detail}>
-                    <span>DATE</span>
-                    <p>{event.date}</p>
-                  </div>
-                  <div className={styles.detail}>
-                    <span>TIME</span>
-                    <p>{event.time}</p>
-                  </div>
-                  <div className={cx(styles.detail, styles.detailWide)}>
-                    <span>VENUE</span>
-                    <p>
-                      {event.venue} · {event.location}
-                    </p>
-                  </div>
-                  <div className={styles.detail}>
-                    <span>DRESS CODE</span>
-                    <p>{event.dress}</p>
-                  </div>
-                </div>
-
-                <div className={styles.ticketDivider} aria-hidden="true">
-                  <span />
-                  <i>✦</i>
-                  <span />
-                </div>
-
-                <div className={styles.cardFooter}>
-                  <p>{event.note}</p>
-                  <span className={styles.admit}>ADMIT TWO</span>
-                </div>
+              <div className={styles.ticketFacts}>
+                <p><b>Date:</b> {event.date}</p>
+                <p><b>Time:</b> {event.time}</p>
+                <p><b>Venue:</b> {event.venue}, {event.location}</p>
               </div>
-            </motion.article>
-          ))}
-        </div>
 
-        <motion.div
-          className={styles.quote}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className={styles.quoteMark} aria-hidden="true">
-            “
-          </span>
-          <p>The best scenes are still to come.</p>
-          <span className={styles.quoteBy}>A NOTE FROM THE DIRECTORS</span>
-        </motion.div>
+              <p className={styles.ticketDesc}>
+                {event.description} Dress code: {event.dress}.
+              </p>
+            </div>
+
+            <div className={styles.ticketActions}>
+              <button type="button" className={styles.ghostBtn} onClick={downloadWeddingCalendar}>
+                <CalendarIcon size={14} /> Add to Calendar
+              </button>
+              <a
+                className={styles.solidBtn}
+                href={mapsUrl(`${event.venue}, ${event.location}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <PinIcon size={14} /> Directions
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
-
-      <div className={styles.fade} aria-hidden="true" />
     </section>
   );
 }

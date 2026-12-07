@@ -1,5 +1,5 @@
-import { EnvelopeGate } from "@/components/EnvelopeGate";
+import { CurtainGate } from "@/components/CurtainGate";
 
 export default function HomePage() {
-  return <EnvelopeGate />;
+  return <CurtainGate />;
 }
