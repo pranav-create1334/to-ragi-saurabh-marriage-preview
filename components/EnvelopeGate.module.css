@@ -1,0 +1,692 @@
+.page {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  padding: clamp(22px, 3vw, 38px) clamp(24px, 4vw, 56px) clamp(16px, 2.4vw, 28px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 58% 34% at 50% 0%, rgba(212, 175, 55, 0.07), transparent 72%),
+    linear-gradient(180deg, #f9f7f0 0%, #f8f7ef 52%, #f6f4ec 100%);
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 50%, transparent 55%, rgba(122, 15, 46, 0.055) 100%),
+    linear-gradient(90deg, rgba(122, 15, 46, 0.03), transparent 18%, transparent 82%, rgba(122, 15, 46, 0.03));
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient::before {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(1100px, 120vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(212, 175, 55, 0.06) 0deg 0.6deg, transparent 0.6deg 9deg);
+  mask-image: radial-gradient(circle, #000 0%, transparent 64%);
+  opacity: 0.65;
+  animation: ambientSpin 180s linear infinite;
+}
+
+.frame {
+  position: fixed;
+  inset: clamp(10px, 1.5vw, 20px);
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--gold-line-soft);
+  transition: opacity 0.7s var(--ease-luxe);
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.corner {
+  position: absolute;
+  width: clamp(48px, 6vw, 92px);
+  height: auto;
+  color: var(--gold-deep);
+  opacity: 0.42;
+}
+
+.cornerTL {
+  top: -1px;
+  left: -1px;
+}
+
+.cornerTR {
+  top: -1px;
+  right: -1px;
+  transform: scaleX(-1);
+}
+
+.cornerBL {
+  bottom: -1px;
+  left: -1px;
+  transform: scaleY(-1);
+}
+
+.cornerBR {
+  right: -1px;
+  bottom: -1px;
+  transform: scale(-1);
+}
+
+.header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 2px;
+  text-align: center;
+}
+
+.brandRing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  border-radius: 50%;
+  background: rgba(250, 247, 240, 0.55);
+  box-shadow:
+    0 0 0 5px rgba(212, 175, 55, 0.055),
+    0 8px 24px rgba(74, 6, 24, 0.06);
+  backdrop-filter: blur(4px);
+}
+
+.brandRing::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 50%;
+}
+
+.brandMonogram {
+  font-family: var(--font-script);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.brandMonogram span {
+  display: inline-block;
+  margin: 0 0.02em;
+  font-size: 0.6em;
+  vertical-align: 0.2em;
+  color: var(--gold-deep);
+}
+
+.brandKicker {
+  color: var(--gold-deep);
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+}
+
+.stage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: clamp(12px, 2.6vh, 30px) 0 clamp(6px, 1.6vh, 18px);
+}
+
+.invited {
+  margin-bottom: clamp(10px, 2vh, 22px);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-align: center;
+}
+
+.envelopeStage {
+  position: relative;
+  flex-shrink: 1;
+  width: min(88vw, 540px, calc(64svh * 0.7467));
+  aspect-ratio: 896 / 1200;
+}
+
+.nudgeWrap,
+.tiltWrap {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.tiltWrap {
+  transition: transform 0.35s var(--ease-luxe);
+  will-change: transform;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 64%;
+  will-change: transform, opacity, filter;
+}
+
+.isOpening {
+  animation: envelopeOpen 1.65s var(--ease-theatre) forwards;
+}
+
+.envelopeImage {
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50.8% 63.2%,
+    rgba(255, 248, 218, 0.96) 0%,
+    rgba(232, 199, 102, 0.45) 16%,
+    rgba(212, 175, 55, 0.12) 34%,
+    transparent 58%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.isOpening .flash {
+  animation: sealFlash 1.5s ease-out forwards;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.sealHalo,
+.sealRing,
+.sealDashed,
+.sealCore {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sealHalo {
+  inset: -46%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.34) 0%,
+    rgba(212, 175, 55, 0.12) 38%,
+    transparent 68%
+  );
+  animation: sealBreathe 3.4s ease-in-out infinite;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s var(--ease-luxe);
+}
+
+.sealRing {
+  inset: 0;
+  border: 1.5px solid rgba(232, 199, 102, 0.82);
+  box-shadow:
+    0 0 16px rgba(212, 175, 55, 0.38),
+    0 0 40px rgba(212, 175, 55, 0.16),
+    inset 0 0 16px rgba(212, 175, 55, 0.2);
+  transition:
+    transform 0.35s var(--ease-luxe),
+    box-shadow 0.35s ease;
+}
+
+.sealDashed {
+  inset: -13%;
+  border: 1px dashed rgba(212, 175, 55, 0.5);
+  opacity: 0.65;
+  animation: sealSpin 42s linear infinite;
+}
+
+.sealCore {
+  inset: 15%;
+  background: radial-gradient(circle, rgba(255, 240, 190, 0.35), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: sealCore 3.4s ease-in-out infinite;
+}
+
+.sealSpark {
+  position: absolute;
+  top: -2%;
+  right: 3%;
+  color: var(--gold-bright);
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.7));
+  animation: sparkle 2.6s ease-in-out infinite;
+}
+
+.seal:hover .sealRing,
+.seal:focus-visible .sealRing {
+  transform: scale(1.045);
+  box-shadow:
+    0 0 22px rgba(212, 175, 55, 0.55),
+    0 0 60px rgba(212, 175, 55, 0.24),
+    inset 0 0 22px rgba(212, 175, 55, 0.28);
+}
+
+.seal:hover .sealHalo,
+.seal:focus-visible .sealHalo {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.sealHinted .sealRing {
+  animation: sealNudge 0.65s ease-out;
+}
+
+.sealHinted .sealHalo {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.sealOpening .sealRing {
+  animation: sealBreak 0.75s var(--ease-theatre) forwards;
+}
+
+.sealOpening .sealHalo {
+  animation: haloBreak 0.9s var(--ease-theatre) forwards;
+}
+
+.sealOpening .sealDashed {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sealOpening .sealCore {
+  opacity: 0.9;
+}
+
+.burst {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.burst span {
+  position: absolute;
+  top: 63.2%;
+  left: 50.8%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.75);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(calc(var(--i) * 20deg)) translateX(0);
+  animation: burst 1.15s var(--ease-theatre) forwards;
+  animation-delay: calc(var(--i) * 14ms);
+}
+
+.burst span:nth-child(3n) {
+  background: #f3e0a5;
+}
+
+.burst span:nth-child(4n) {
+  background: var(--rose);
+}
+
+.burst span:nth-child(5n) {
+  width: 3px;
+  height: 3px;
+}
+
+.burstStar {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 0 !important;
+  background: var(--gold-bright) !important;
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+}
+
+.hint {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(12px, 2.2vh, 22px);
+  color: var(--maroon);
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.hint::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin: 0 auto 11px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-bottom: 2px;
+}
+
+.footer p {
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  white-space: nowrap;
+}
+
+.footerLine {
+  width: clamp(24px, 4vw, 48px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+
+.page[data-opening="true"] .frame {
+  opacity: 0;
+}
+
+.page[data-opening="true"] .ambient {
+  opacity: 0.6;
+  transition: opacity 0.8s ease;
+}
+
+@keyframes envelopeOpen {
+  0% {
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.035) translateY(-2px);
+    filter: blur(0);
+    opacity: 1;
+  }
+  58% {
+    transform: scale(1.025) translateY(-8px);
+    filter: blur(2px);
+    opacity: 0.96;
+  }
+  100% {
+    transform: scale(1.12) translateY(-20px);
+    filter: blur(11px);
+    opacity: 0;
+  }
+}
+
+@keyframes sealFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes sealBreathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sealCore {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sealSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+@keyframes sealNudge {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.08);
+  }
+  55% {
+    transform: scale(0.97);
+  }
+  75% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes sealBreak {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes haloBreak {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(calc(var(--i) * 20deg)) translateX(0) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(calc(var(--i) * 20deg))
+      translateX(clamp(80px, 17vw, 170px)) scale(0.2);
+  }
+}
+
+@keyframes ambientSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 18px 14px;
+  }
+
+  .frame {
+    inset: 8px;
+  }
+
+  .corner {
+    width: 44px;
+  }
+
+  .brandRing {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brandMonogram {
+    font-size: 1.2rem;
+  }
+
+  .brandKicker {
+    font-size: 7.5px;
+    letter-spacing: 0.3em;
+  }
+
+  .invited {
+    font-size: 7.5px;
+    letter-spacing: 0.32em;
+  }
+
+  .envelopeStage {
+    width: min(88vw, 460px, calc(62svh * 0.7467));
+  }
+
+  .hint {
+    margin-top: 10px;
+    font-size: 1.2rem;
+  }
+
+  .footer p {
+    font-size: 6.8px;
+    letter-spacing: 0.28em;
+  }
+
+  .footer {
+    gap: 10px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 641px) {
+  .header {
+    gap: 8px;
+  }
+
+  .brandRing {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brandKicker {
+    font-size: 7.5px;
+  }
+
+  .invited {
+    margin-bottom: 8px;
+  }
+
+  .envelopeStage {
+    width: min(80vw, 500px, calc(60svh * 0.7467));
+  }
+
+  .hint {
+    margin-top: 8px;
+    font-size: 1.15rem;
+  }
+
+  .footer p {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient::before,
+  .sealHalo,
+  .sealDashed,
+  .sealCore,
+  .sealSpark {
+    animation: none;
+  }
+
+  .tiltWrap {
+    transition: none;
+  }
+}

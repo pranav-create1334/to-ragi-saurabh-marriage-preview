@@ -1,0 +1,157 @@
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+
+.scrolled {
+  border-bottom-color: rgba(212, 175, 55, 0.22);
+  background: rgba(250, 247, 240, 0.88);
+  box-shadow: 0 12px 40px rgba(74, 6, 24, 0.06);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(100% - clamp(36px, 8vw, 112px), 1360px);
+  height: 76px;
+  margin-inline: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brandRing {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background: rgba(250, 247, 240, 0.5);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s var(--ease-luxe);
+}
+
+.brand:hover .brandRing {
+  transform: translateY(-1px);
+  border-color: rgba(212, 175, 55, 0.8);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.08);
+}
+
+.monogram {
+  color: var(--maroon);
+  font-family: var(--font-script);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.monogram span {
+  display: inline-block;
+  margin: 0 0.02em;
+  color: var(--gold-deep);
+  font-size: 0.6em;
+  vertical-align: 0.2em;
+}
+
+.kicker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--gold-deep);
+  font-family: var(--font-body);
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.date {
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+
+.rsvp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 17px;
+  border: 1px solid var(--maroon);
+  background: var(--maroon);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  transition:
+    transform 0.3s var(--ease-luxe),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.rsvp:hover {
+  transform: translateY(-1px);
+  background: var(--maroon-deep);
+  box-shadow: 0 10px 24px rgba(74, 6, 24, 0.2);
+}
+
+@media (max-width: 900px) {
+  .kicker {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .inner {
+    width: calc(100% - 36px);
+    height: 66px;
+  }
+
+  .brandRing {
+    width: 36px;
+    height: 36px;
+  }
+
+  .monogram {
+    font-size: 1.1rem;
+  }
+
+  .date {
+    display: none;
+  }
+
+  .rsvp {
+    min-height: 34px;
+    padding: 7px 14px;
+    font-size: 7.5px;
+  }
+}

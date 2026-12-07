@@ -1,0 +1,16 @@
+.page {
+  position: relative;
+  background: var(--ivory);
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 70;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright) 55%, var(--maroon));
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+}
