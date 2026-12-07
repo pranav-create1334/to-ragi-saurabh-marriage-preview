@@ -3,7 +3,7 @@ import { wedding } from "@/lib/wedding";
 import { LockIcon } from "@/components/ui/Icons";
 import styles from "./PaywallGate.module.css";
 
-const INSTAGRAM_DM = "https://ig.me/m/invites_aaiyeji.in";
+const INSTAGRAM_DM = "https://ig.me/m/aaiyeji.in";
 const gallery = ["/images/1.webp", "/images/2.webp", "/images/3.webp", "/images/4.webp", "/images/5.webp", "/images/1.webp"];
 
 export function PaywallGate() {
@@ -46,7 +46,7 @@ export function PaywallGate() {
           <a className={styles.cta} href={INSTAGRAM_DM} target="_blank" rel="noopener noreferrer">
             Message us on Instagram
           </a>
-          <p className={styles.handle}>@invites_aaiyeji.in</p>
+          <p className={styles.handle}>@aaiyeji.in</p>
         </div>
       </div>
     </section>
