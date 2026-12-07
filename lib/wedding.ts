@@ -13,7 +13,7 @@ export const wedding = {
   venue: "Rajkot, Gujarat",
   dateISO: "2027-01-17T19:30:00+05:30",
   dateEndISO: "2027-01-17T23:30:00+05:30",
-  price: "₹1,999",
+  price: "₹1,499",
 } as const;
 
 export type EventAccent = "green" | "maroon" | "gold" | "rose";
